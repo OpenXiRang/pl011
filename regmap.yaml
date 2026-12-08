@@ -1,0 +1,106 @@
+ip: pl011
+contract: { aw: 13, dw: 32 }
+base: 0x09000000
+size: 0x2000
+regs:
+  - name: uartdr
+    offset: 0x000
+    desc: Data register (write TX byte, read pops RX FIFO)
+    fields: [{ name: val, bits: "7:0", sw: rw, hw: r, reset: 0 }]
+  - name: uartrsr
+    offset: 0x004
+    desc: Receive status / error clear
+    fields: [{ name: val, bits: "3:0", sw: rw, hw: r, reset: 0 }]
+  - name: uartfr
+    offset: 0x018
+    desc: Flag register (bit7 TXFE, bit6 RXFF, bit5 TXFF, bit4 RXFE, bit3 BUSY)
+    fields: [{ name: val, width: 32, sw: r, hw: w, volatile: true }]
+  - name: uartilpr
+    offset: 0x020
+    desc: IrDA low-power counter
+    fields: [{ name: val, bits: "7:0", sw: rw, hw: r, reset: 0 }]
+  - name: uartibrd
+    offset: 0x024
+    desc: Integer baud rate divisor
+    fields: [{ name: val, bits: "15:0", sw: rw, hw: r, reset: 1 }]
+  - name: uartfbrd
+    offset: 0x028
+    desc: Fractional baud rate divisor
+    fields: [{ name: val, bits: "5:0", sw: rw, hw: r, reset: 0 }]
+  - name: uartlcr_h
+    offset: 0x02C
+    desc: Line control register
+    fields: [{ name: val, bits: "7:0", sw: rw, hw: r, reset: 0 }]
+  - name: uartcr
+    offset: 0x030
+    desc: Control register (bit0 UARTEN, bit7 LBE, bit8 TXE, bit9 RXE)
+    fields: [{ name: val, bits: "15:0", sw: rw, hw: r, reset: 769 }]
+  - name: uartifls
+    offset: 0x034
+    desc: Interrupt FIFO level select
+    fields: [{ name: val, bits: "5:0", sw: rw, hw: r, reset: 18 }]
+  - name: uartimsc
+    offset: 0x038
+    desc: Interrupt mask set/clear (bit4 RXIM, bit5 TXIM)
+    fields: [{ name: val, bits: "10:0", sw: rw, hw: r, reset: 0 }]
+  - name: uartris
+    offset: 0x03C
+    desc: Raw interrupt status
+    fields: [{ name: val, width: 32, sw: r, hw: w, volatile: true }]
+  - name: uartmis
+    offset: 0x040
+    desc: Masked interrupt status
+    fields: [{ name: val, width: 32, sw: r, hw: w, volatile: true }]
+  - name: uarticr
+    offset: 0x044
+    desc: Interrupt clear W1C
+    fields: [{ name: val, bits: "10:0", sw: w, hw: na, reset: 0 }]
+  - name: uartdmacr
+    offset: 0x048
+    desc: DMA control register (bit0 RXDMAE, bit1 TXDMAE)
+    feature: dma
+    fields: [{ name: val, bits: "2:0", sw: rw, hw: r, reset: 0 }]
+  - name: pid0
+    offset: 0xFE0
+    desc: PrimeCell PeriphID0
+    fields: [{ name: val, width: 32, sw: r, hw: w, volatile: true }]
+  - name: pid1
+    offset: 0xFE4
+    desc: PrimeCell PeriphID1
+    fields: [{ name: val, width: 32, sw: r, hw: w, volatile: true }]
+  - name: pid2
+    offset: 0xFE8
+    desc: PrimeCell PeriphID2
+    fields: [{ name: val, width: 32, sw: r, hw: w, volatile: true }]
+  - name: pid3
+    offset: 0xFEC
+    desc: PrimeCell PeriphID3
+    fields: [{ name: val, width: 32, sw: r, hw: w, volatile: true }]
+  - name: cid0
+    offset: 0xFF0
+    desc: PrimeCell PCellID0
+    fields: [{ name: val, width: 32, sw: r, hw: w, volatile: true }]
+  - name: cid1
+    offset: 0xFF4
+    desc: PrimeCell PCellID1
+    fields: [{ name: val, width: 32, sw: r, hw: w, volatile: true }]
+  - name: cid2
+    offset: 0xFF8
+    desc: PrimeCell PCellID2
+    fields: [{ name: val, width: 32, sw: r, hw: w, volatile: true }]
+  - name: cid3
+    offset: 0xFFC
+    desc: PrimeCell PCellID3
+    fields: [{ name: val, width: 32, sw: r, hw: w, volatile: true }]
+  - name: arch_id
+    offset: 0x1FF4
+    desc: Architecture identifier
+    fields: [{ name: val, width: 32, sw: r, hw: w, volatile: true }]
+  - name: cap
+    offset: 0x1FF8
+    desc: Hardware capability mask
+    fields: [{ name: val, width: 32, sw: r, hw: w, volatile: true }]
+  - name: version
+    offset: 0x1FFC
+    desc: IP version identifier
+    fields: [{ name: val, width: 32, sw: r, hw: w, volatile: true }]

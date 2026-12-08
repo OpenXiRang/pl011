@@ -1,0 +1,60 @@
+name: pl011
+version: 0.1.0
+spec: '0.3'
+kind: ip
+lang: bsv
+identity:
+  slug: pl011-xirang-bsv
+  display_name: ARM PrimeCell PL011 UART
+  summary: ARM PL011 UART controller with PrimeCell IDs, TX/RX FIFOs, LBE loopback, IMSC/RIS/MIS/ICR, and optional DMA control.
+  category: serial
+  subcategories:
+  - uart
+  - pl011
+  ip_family: pl011
+  integration_profile:
+  - apb4-slave
+  maturity: simulated
+contract:
+  version: 1
+  ctrl:
+    shape: flat
+    aw: 13
+    dw: 32
+  irq:
+  - name: irq
+    kind: level
+params:
+  fifoDepth:
+    type: int
+    default: 16
+    range:
+    - 8
+    - 32
+    desc: TX and RX FIFO depth
+features:
+  dma:
+    type: bool
+    default: false
+    desc: Enable UARTDMACR DMA request interface
+test:
+  extra:
+  - fifoDepth: 32
+    dma: true
+  - fifoDepth: 8
+    dma: false
+emit:
+- kind: bsv
+  package: Pl011
+  module: mkPl011
+  config_type: Pl011Cfg
+  interface: Pl011Ifc
+  ctrl: regs
+  pins:
+  - name: pins
+    type: Pl011Pins
+- kind: verilog-flat
+  bus: apb4
+deps:
+  hwcore: ^0.1
+  amba: ^0.1
